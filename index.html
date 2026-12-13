@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schatulle – mein Gold</title>
+<style>
+:root{--bg:#eef0ec;--card:#fff;--ink:#17201f;--mut:#5d6a67;--felt:#123a36;--gold:#b8902f;--g2:#e4c56a;--line:#d5dad5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1716;--card:#152321;--ink:#e8ede9;--mut:#93a39f;--felt:#1b4a44;--line:#263936;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 90px}
+main{max-width:640px;margin:auto;padding:16px}
+header{background:var(--felt);color:#fff;border-radius:24px;padding:24px}
+.big{font:600 clamp(2.2rem,11vw,3.4rem)/1.1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--g2);font-variant-numeric:tabular-nums;margin:4px 0 12px}
+.duo{display:flex;gap:32px}.duo b{display:block;font-size:1.25rem}
+h2{font:600 1.25rem Palatino,Georgia,serif;margin:28px 0 10px}
+.box{background:var(--card);border-radius:14px;padding:4px 14px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row>span:nth-child(2){flex:1;min-width:0}.row small,.mut{color:var(--mut);font-size:.85rem}.row small{display:block}
+.coinbox{width:46px;display:grid;place-items:center;flex:none}
+.coin{border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e4a1,var(--gold) 75%);box-shadow:inset 0 0 0 2px #fff5}
+.ring{background:none;border:5px solid var(--gold);width:40px;height:40px;box-shadow:none}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
+button{cursor:pointer;transition:transform .12s}button:active{transform:scale(.96)}
+.pri{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:600}
+input[readonly]{opacity:.65}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;margin:10px 0;font-size:.9rem}label>*{display:block;width:100%;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;background:var(--card);border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:180px;border:0}nav button[aria-current=true]{background:var(--felt);color:#fff}
+dialog{margin:auto auto 0;width:100%;max-width:600px;border:0;border-radius:22px 22px 0 0;padding:20px;background:var(--card);color:var(--ink)}
+dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{background:#0008}
+@keyframes up{from{transform:translateY(100%)}}
+.in{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.bar{height:14px;display:flex;gap:2px;border-radius:7px;overflow:hidden;margin:12px 0}.bar i{transition:width .6s}
+svg{width:100%;display:block}.act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.line{stroke-dasharray:1;animation:draw .9s ease}@keyframes draw{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+const KEY='schatulle1',OZ=31.1034768,$=s=>document.querySelector(s);
+const PH='Wiener Philharmoniker',TR='Türkische Münzen',BI='22-Ayar-Bilezik';
+// [Kategorie, Name, Gramm je Stück, Karat]
+const PRE=[[PH,'1 Unze',31.103,24],[PH,'1/2 Unze',15.552,24],[PH,'1/4 Unze',7.776,24],[PH,'1/10 Unze',3.11,24],[PH,'1/25 Unze',1.244,24],
+[TR,'Gram altın',1,24],[TR,'Çeyrek altın',1.754,22],[TR,'Yarım altın',3.508,22],[TR,'Tam altın',7.016,22],[TR,'Beşi bir yerde',35.08,22],[BI,'Bilezik',20,22]];
+const FINE={24:.999,22:.916,18:.75,14:.585};
+let S={cats:[PH,TR,BI],items:[],hist:{},price:0,at:'',manual:0},tab=0,range=0;
+try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>n.toLocaleString('de-AT',{style:'currency',currency:'EUR'});
+const gr=n=>n.toLocaleString('de-AT',{maximumFractionDigits:2})+' g';
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+const price=()=>S.manual||S.price; // EUR je Gramm Feingold
+const weight=i=>i.g*i.qty;
+const value=i=>weight(i)*FINE[i.k]*price()*(1+(i.pre||0)/100);
+const sum=(a,f)=>a.reduce((s,i)=>s+f(i),0);
+const day=d=>d.split('-').reverse().join('.');
+function save(){
+ if(price()){const n=new Date(),d=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  S.hist[d]={t:sum(S.items,value),a:sum(S.items.filter(i=>i.k==24),weight),b:sum(S.items.filter(i=>i.k==22),weight)}}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Speichern fehlgeschlagen. Bitte den privaten Modus beenden.')}
+}
+function chart(){
+ let h=Object.entries(S.hist).sort();if(range)h=h.slice(-range);
+ if(h.length<2)return '<p class="mut" style="padding:20px 0">Der Verlauf erscheint ab dem zweiten Tag, an dem du die App öffnest.</p>';
+ const v=h.map(x=>x[1].t),lo=Math.min(...v),d=Math.max(...v)-lo||1,t0=Date.parse(h[0][0]),span=Date.parse(h.at(-1)[0])-t0;
+ const p=h.map(x=>`${(Date.parse(x[0])-t0)/span*300},${110-(x[1].t-lo)/d*100}`).join(' ');
+ return `<svg viewBox="-4 0 308 120"><polyline class="line" pathLength="1" points="${p}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/></svg>
+ <div class="row"><span class="mut">${day(h[0][0])}</span><span></span><span class="mut">${day(h.at(-1)[0])}</span></div>`;
+}
+function overview(){
+ const T=sum(S.items,value),col=['#b8902f','#2f7d70','#a3543f','#5b6fa8','#8a6a9b','#7d8a3c'];
+ const cats=S.cats.map((c,x)=>{const a=S.items.filter(i=>i.c==c);return{c,v:sum(a,value),a:sum(a.filter(i=>i.k==24),weight),b:sum(a.filter(i=>i.k==22),weight),col:col[x%6]}});
+ return `<header>Gesamtvermögen<div class="big" id="total">${price()?eur(T):'–'}</div>
+ <div class="duo"><span>24 Karat<b>${gr(sum(S.items.filter(i=>i.k==24),weight))}</b></span><span>22 Karat<b>${gr(sum(S.items.filter(i=>i.k==22),weight))}</b></span></div></header>
+ <h2>Verteilung</h2><div class="box"><div class="bar">${cats.map(c=>`<i style="width:${T?c.v/T*100:0}%;background:${c.col}"></i>`).join('')}</div>
+ ${cats.map(c=>`<div class="row"><i class="coin" style="width:14px;height:14px;background:${c.col}"></i><span>${esc(c.c)}<small>24 K: ${gr(c.a)}, 22 K: ${gr(c.b)}</small></span><b>${eur(c.v)}</b></div>`).join('')}</div>
+ <h2>Verlauf</h2><div class="act">${[[7,'7 Werte'],[30,'30 Werte'],[0,'Alle']].map(r=>`<button class="${range==r[0]?'pri':''}" onclick="range=${r[0]};draw()">${r[1]}</button>`).join('')}</div><div class="box">${chart()}</div>
+ <h2>Tageswerte</h2><div class="box">${Object.entries(S.hist).sort().reverse().slice(0,30).map(([d,x])=>`<div class="row"><span class="mut">${day(d)}</span><span><small>24 K: ${gr(x.a)}, 22 K: ${gr(x.b)}</small></span><b>${eur(x.t)}</b></div>`).join('')||'<p class="mut" style="padding:14px 0">Noch keine Werte.</p>'}</div>`;
+}
+function stock(){
+ return `<div class="act"><button class="pri" onclick="edit()">Position hinzufügen</button><button onclick="addCat()">Kategorie hinzufügen</button></div>`+
+ S.cats.map((c,x)=>`<h2>${esc(c)}</h2><div class="box">${S.items.map((i,n)=>i.c!=c?'':`<div class="row" onclick="edit(${n})" tabindex="0" role="button" onkeydown="if(event.key=='Enter')edit(${n})"><span class="coinbox"><i class="coin ${c==BI?'ring':''}" style="${c==BI?'':`width:${Math.min(44,14+Math.sqrt(i.g)*5)}px;aspect-ratio:1`}"></i></span><span>${i.qty} × ${esc(i.name)}<small>${gr(weight(i))}, ${i.k} Karat</small></span><b>${eur(value(i))}</b></div>`).join('')||'<p class="mut" style="padding:14px 0">Noch nichts eingetragen.</p>'}</div><div class="act"><button onclick="delCat(${x})">Kategorie entfernen</button></div>`).join('');
+}
+function data(){
+ return `<h2>Goldpreis</h2><p>${price()?eur(price())+' je Gramm Feingold':'Kein Preis geladen.'} <span class="mut">${S.manual?'(manuell)':S.at}</span></p>
+ <label>Eigener Preis in € je Gramm (leer = automatisch)<input inputmode="decimal" value="${S.manual||''}" onchange="S.manual=num(this.value);save();draw()"></label><button onclick="load()">Preis aktualisieren</button>
+ <h2>Sicherung</h2><p class="mut">Deine Daten liegen nur in diesem Browser. Sichere sie regelmäßig.</p>
+ <div class="act"><button onclick="backup()">Daten exportieren</button></div><label>Sicherung einspielen<input type="file" accept=".json" onchange="restore(this.files[0])"></label>`;
+}
+function draw(anim){
+ const a=$('#app');a.innerHTML=[overview,stock,data][tab]();a.className='';if(anim){void a.offsetWidth;a.className='in'}
+ $('#nav').innerHTML=['Übersicht','Bestand','Daten'].map((n,i)=>`<button aria-current="${tab==i}" onclick="tab=${i};draw(true);scrollTo(0,0)">${n}</button>`).join('');
+}
+function edit(n){
+ const it=S.items[n],o=it||{c:S.cats[0],name:'',g:'',k:24,qty:1,pre:0},d=$('#dlg');
+ if(!S.cats.length)return alert('Lege zuerst eine Kategorie an.');
+ d.innerHTML=`<form method="dialog"><h2 style="margin:0">${it?'Position bearbeiten':'Neue Position'}</h2>
+ <label>Kategorie<select name="c">${S.cats.map(c=>`<option ${c==o.c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Sorte<select id="tp"></select></label>
+ <label>Bezeichnung<input name="nm" required value="${esc(o.name)}"></label>
+ <label>Gramm je Stück<input name="g" inputmode="decimal" required value="${o.g}"></label>
+ <label>Karat<select name="k">${[24,22,18,14].map(k=>`<option ${k==o.k?'selected':''}>${k}</option>`).join('')}</select></label>
+ <label>Stückzahl<input name="q" type="number" min="1" step="1" required value="${o.qty}"></label>
+ <label>Auf- oder Abschlag zum Goldwert in %<input name="p" inputmode="decimal" value="${o.pre||0}"></label>
+ <div class="act"><button class="pri" value="ok">Speichern</button><button value="x" formnovalidate>Abbrechen</button>${it?'<button value="del" formnovalidate>Löschen</button>':''}</div></form>`;
+ const f=d.querySelector('form'),E=f.elements;
+ const T=$('#tp'),apply=()=>{const p=PRE[T.value];E.g.readOnly=!!p&&p[0]==PH;if(!p)return;E.nm.value=p[1];E.g.value=p[2];E.k.value=p[3]},
+ list=()=>{const own=PRE.some(p=>p[0]==E.c.value);T.innerHTML=PRE.map((p,i)=>own&&p[0]!=E.c.value?'':`<option value="${i}">${p[1]}</option>`).join('')+'<option value="">Eigene Eingabe</option>'};
+ list();
+ if(it){const i=PRE.findIndex(p=>p[0]==o.c&&p[1]==o.name&&p[2]==o.g);T.value=i<0?'':i;E.g.readOnly=i>=0&&PRE[i][0]==PH}else apply();
+ T.onchange=apply;
+ E.c.onchange=()=>{list();apply()};
+ f.onsubmit=e=>{const a=e.submitter.value;
+  if(a=='ok'){const g=num(E.g.value);if(g<=0){e.preventDefault();return alert('Bitte ein Gewicht über 0 eingeben.')}
+   const x={c:E.c.value,name:E.nm.value,g,k:+E.k.value,qty:+E.q.value,pre:num(E.p.value)};it?S.items[n]=x:S.items.push(x)}
+  if(a=='del')S.items.splice(n,1);
+  if(a!='x'){save();draw()}};
+ d.returnValue='';d.showModal();
+}
+function addCat(){const c=(prompt('Name der neuen Kategorie')||'').trim();if(c&&!S.cats.includes(c)){S.cats.push(c);save();draw(true)}}
+function delCat(x){const c=S.cats[x];if(!confirm(`„${c}“ samt allen Positionen entfernen?`))return;S.cats.splice(x,1);S.items=S.items.filter(i=>i.c!=c);save();draw(true)}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='schatulle-sicherung.json';a.click()}
+async function restore(f){try{const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.cats))throw 0;
+ x.items.forEach(i=>{i.g=+i.g;i.qty=+i.qty;i.k=+i.k;i.pre=+i.pre||0});S={...S,...x};save();tab=0;draw(true)}catch(e){alert('Diese Datei ist keine gültige Sicherung.')}}
+async function load(){
+ try{const[g,f]=await Promise.all(['https://api.gold-api.com/price/XAU','https://api.frankfurter.dev/v1/latest?from=USD&to=EUR'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));
+  const p=g.price*f.rates.EUR/OZ;if(!(p>0))throw 0;S.price=p;S.at='Stand '+new Date().toLocaleString('de-AT');save();draw()}
+ catch(e){alert('Preis nicht abrufbar. Unter „Daten“ kannst du ihn selbst eingeben.')}
+}
+draw();load();
+</script>
+</body>
+</html>
