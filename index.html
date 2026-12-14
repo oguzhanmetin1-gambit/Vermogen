@@ -1,139 +1,545 @@
 <!doctype html>
 <html lang="de">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Schatulle – mein Gold</title>
+<meta name="theme-color" content="#0c2f2a">
+<title>Schatulle – Gold & Depot</title>
 <style>
-:root{--bg:#eef0ec;--card:#fff;--ink:#17201f;--mut:#5d6a67;--felt:#123a36;--gold:#b8902f;--g2:#e4c56a;--line:#d5dad5;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1716;--card:#152321;--ink:#e8ede9;--mut:#93a39f;--felt:#1b4a44;--line:#263936;color-scheme:dark}}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 90px}
-main{max-width:640px;margin:auto;padding:16px}
-header{background:var(--felt);color:#fff;border-radius:24px;padding:24px}
-.big{font:600 clamp(2.2rem,11vw,3.4rem)/1.1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--g2);font-variant-numeric:tabular-nums;margin:4px 0 12px}
-.duo{display:flex;gap:32px}.duo b{display:block;font-size:1.25rem}
-h2{font:600 1.25rem Palatino,Georgia,serif;margin:28px 0 10px}
-.box{background:var(--card);border-radius:14px;padding:4px 14px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
-.row>span:nth-child(2){flex:1;min-width:0}.row small,.mut{color:var(--mut);font-size:.85rem}.row small{display:block}
-.coinbox{width:46px;display:grid;place-items:center;flex:none}
-.coin{border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e4a1,var(--gold) 75%);box-shadow:inset 0 0 0 2px #fff5}
-.ring{background:none;border:5px solid var(--gold);width:40px;height:40px;box-shadow:none}
-button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
-button{cursor:pointer;transition:transform .12s}button:active{transform:scale(.96)}
-.pri{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:600}
-input[readonly]{opacity:.65}
+:root{
+ --bg:#f3f0e8;--bg2:#e9e4d6;--card:#ffffffcc;--solid:#fff;--ink:#14201e;--mut:#66726f;--line:#e3ddcf;
+ --em:#0c2f2a;--em2:#175247;--gold:#c9a24a;--g1:#f6e3a1;--g2:#e2bf62;--g3:#9a7424;
+ --up:#1f8a5b;--down:#c2453a;--sh:0 1px 2px #0000000d,0 8px 28px -12px #0c2f2a33;color-scheme:light
+}
+@media(prefers-color-scheme:dark){:root{
+ --bg:#08110f;--bg2:#0d1a18;--card:#12201ecc;--solid:#13211f;--ink:#e9eeea;--mut:#8fa19c;--line:#21322f;
+ --up:#3fbf86;--down:#ef6b5f;--sh:0 1px 2px #0006,0 10px 30px -14px #000c;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);
+ font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 110px;min-height:100vh}
+main{max-width:680px;margin:auto;padding:14px 16px}
+.num{font-variant-numeric:tabular-nums}
+h2{font:650 1.05rem/1.2 system-ui,sans-serif;letter-spacing:.01em;margin:30px 4px 12px;display:flex;align-items:center;gap:8px}
+h2 .sp{flex:1}
+.mut{color:var(--mut);font-size:.85rem}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:6px 16px}
+.pad{padding:16px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:28px;color:#fff;padding:26px 22px 22px;min-height:236px;isolation:isolate;
+ background:radial-gradient(120% 90% at 100% 0%,#2f6d5f 0%,transparent 55%),radial-gradient(80% 70% at 0% 100%,#06201c,transparent 70%),linear-gradient(145deg,#0f3b34,#0a2723);
+ box-shadow:0 20px 50px -20px #0c2f2acc}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 50% at 78% 40%,#e2bf6255,transparent 70%);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.45;transform:scale(1.08)}}
+.hero .lbl{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.big{font:600 clamp(2.3rem,10.5vw,3.3rem)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:6px 0 10px;
+ background:linear-gradient(180deg,#fff7d6,var(--g2) 60%,#c99a35);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2;max-width:70%}
+.chip{background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:5px 11px;font-size:.82rem;backdrop-filter:blur(6px);white-space:nowrap}
+.chip b{font-weight:650}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:600;padding:3px 9px;border-radius:999px;background:#ffffff1a}
+.delta.up{color:#7df0b7}.delta.down{color:#ffaaa2}
+.deco{position:absolute;right:-26px;top:18px;width:200px;height:200px;z-index:1;pointer-events:none;will-change:transform}
+.deco>*{position:absolute;border-radius:50%;filter:drop-shadow(0 14px 18px #0008)}
+.deco .d1{width:150px;height:150px;right:20px;top:0;animation:float 7s ease-in-out infinite}
+.deco .d2{width:84px;height:84px;right:150px;top:110px;animation:float 8s ease-in-out -2s infinite}
+.deco .d3{width:62px;height:62px;right:4px;top:140px;animation:float 6s ease-in-out -4s infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+@media(max-width:420px){.deco{transform-origin:right top;scale:.78}.chips{max-width:100%}}
+
+/* ---------- Mini-Header beim Scrollen ---------- */
+.mini{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.mini>div{margin-top:calc(8px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;padding:8px 16px;border-radius:999px;
+ background:color-mix(in srgb,var(--em) 88%,transparent);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -10px #000a;
+ transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.mini.show>div{transform:none;opacity:1}
+.mini b{color:var(--g2);font-variant-numeric:tabular-nums}
+
+/* ---------- Listen ---------- */
+.row{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .t{flex:1;min-width:0}.row .t>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+.row small{display:block;color:var(--mut);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.row .v small{font-weight:500}
+.tap{cursor:pointer;border-radius:14px;transition:background .2s,transform .15s}
+.tap:hover{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.tap:active{transform:scale(.985)}
+.th{width:54px;height:54px;flex:none;display:grid;place-items:center;position:relative}
+.th img,.th svg{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 4px 6px #0003)}
+.th svg.bar,.th svg.ring{border-radius:0}
+.th .badge{position:absolute;right:-4px;bottom:-4px;background:var(--em);color:#fff;font-size:.68rem;font-weight:700;border-radius:999px;padding:1px 6px;border:2px solid var(--solid)}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:750;color:#fff;font-size:.9rem;flex:none;letter-spacing:.02em}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.empty{padding:22px 4px;text-align:center;color:var(--mut)}
+
+/* ---------- Buttons & Formular ---------- */
+button,input,select{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--solid);border-radius:14px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;
+ transition:transform .15s,box-shadow .2s,background .2s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:linear-gradient(180deg,var(--g2),var(--gold));border-color:transparent;color:#1d1608;box-shadow:0 8px 20px -10px #c9a24a}
+.btn.em{background:var(--em);border-color:transparent;color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:6px 12px;font-size:.85rem;border-radius:11px}
+.btn.icon{width:36px;min-height:36px;padding:0;border-radius:11px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.act .btn{flex:1}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;padding:6px 11px;font-size:.82rem;font-weight:600;color:var(--mut);cursor:pointer;min-height:32px;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:var(--solid);color:var(--ink);box-shadow:0 1px 4px #0002}
+label.f{display:block;margin:12px 0;font-size:.85rem;color:var(--mut);font-weight:550}
+label.f>input,label.f>select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);background:var(--solid);border-radius:13px;padding:11px 13px;min-height:46px;font-size:1rem;color:var(--ink)}
+input[readonly]{opacity:.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-label{display:block;margin:10px 0;font-size:.9rem}label>*{display:block;width:100%;margin-top:4px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;background:var(--card);border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:180px;border:0}nav button[aria-current=true]{background:var(--felt);color:#fff}
-dialog{margin:auto auto 0;width:100%;max-width:600px;border:0;border-radius:22px 22px 0 0;padding:20px;background:var(--card);color:var(--ink)}
-dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{background:#0008}
-@keyframes up{from{transform:translateY(100%)}}
-.in{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateX(18px)}}
-.bar{height:14px;display:flex;gap:2px;border-radius:7px;overflow:hidden;margin:12px 0}.bar i{transition:width .6s}
-svg{width:100%;display:block}.act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.line{stroke-dasharray:1;animation:draw .9s ease}@keyframes draw{from{stroke-dashoffset:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.err{color:var(--down);font-size:.85rem;min-height:1.2em}
+.hint{font-size:.8rem;color:var(--mut);margin-top:4px}
+
+/* ---------- Navigation ---------- */
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
+ width:min(440px,calc(100% - 24px));padding:6px;border-radius:24px;background:color-mix(in srgb,var(--solid) 82%,transparent);
+ backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 14px 40px -12px #0005}
+nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:18px;background:var(--em);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+nav button{position:relative;z-index:1;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;font-size:.72rem;font-weight:650;color:var(--mut);transition:color .3s;min-height:48px}
+nav button svg{width:22px;height:22px}
+nav button[aria-current=true]{color:#fff}
+
+/* ---------- Bottom-Sheet ---------- */
+dialog{margin:auto auto 0;width:100%;max-width:620px;max-height:92vh;border:0;border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));background:var(--solid);color:var(--ink);overflow:auto}
+dialog::before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+dialog[open]{animation:up .42s cubic-bezier(.2,.9,.25,1)}
+dialog::backdrop{background:#03100ccc;backdrop-filter:blur(3px);animation:fade .3s}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+dialog h3{font:650 1.25rem/1.2 system-ui,sans-serif;margin:4px 0 6px}
+.pv{display:flex;align-items:center;gap:14px;margin:10px 0 4px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.pv .th{width:72px;height:72px}
+
+/* ---------- Diagramme ---------- */
+.donut{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:14px 0}
+.donut svg{width:150px;height:150px}
+.donut circle.s{fill:none;stroke-width:13;stroke-linecap:butt;animation:seg 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes seg{from{stroke-dasharray:0 100}}
+.leg .row{padding:8px 0;font-size:.9rem}.leg i{width:11px;height:11px;border-radius:4px;flex:none}
+@media(max-width:400px){.donut{grid-template-columns:1fr;justify-items:center}.leg{width:100%}}
+.chart{position:relative;padding:14px 0 6px;touch-action:pan-y}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .ln{stroke-dasharray:1;animation:draw 1.3s cubic-bezier(.3,.7,.2,1) both}
+.chart .ar{animation:fade 1.2s .2s both}
+@keyframes draw{from{stroke-dashoffset:1}}
+.tip{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);min-height:1.4em}
+.tip b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- Scroll-Animationen ---------- */
+.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 60ms)}
+.rv.on{opacity:1;transform:none}
+#app.swap{animation:swap .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.credit{font-size:.78rem;color:var(--mut);line-height:1.5}
+.credit a{color:inherit}
+
+/* ===== Lebendigeres Design ===== */
+:root{--v1:#ff9f43;--v2:#ff5e7e;--v3:#7c5cff;--v4:#16c2a3;--v5:#2fa8ff}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:blob 18s ease-in-out infinite alternate}
+body::before{width:420px;height:420px;left:-120px;top:30%;background:radial-gradient(circle,var(--v4),transparent 65%)}
+body::after{width:460px;height:460px;right:-160px;top:-60px;background:radial-gradient(circle,var(--v1),transparent 65%);animation-duration:22s}
+@media(prefers-color-scheme:dark){body::before,body::after{opacity:.35}}
+@keyframes blob{50%{transform:translate(60px,-40px) scale(1.15)}100%{transform:translate(-30px,50px) scale(.95)}}
+.hero{background:radial-gradient(90% 80% at 105% -5%,#ffb34766 0%,transparent 55%),radial-gradient(70% 70% at -10% 110%,#7c5cff55,transparent 60%),radial-gradient(60% 60% at 60% 120%,#16c2a355,transparent 60%),linear-gradient(140deg,#0f4a40,#0a2723 55%,#1a1840)}
+.hero::before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,#ffd88a22 80%,transparent 90%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.big{background:linear-gradient(100deg,#fff2c2 0%,#f5c95a 25%,#fff8dc 40%,#e9b443 55%,#ffe7a0 75%,#d79b2c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shim 5s ease-in-out infinite;filter:drop-shadow(0 4px 18px #f5c95a55)}
+@keyframes shim{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.chip{background:linear-gradient(135deg,#ffffff26,#ffffff0d);box-shadow:inset 0 1px 0 #ffffff30}
+h2{font-size:1.15rem;font-weight:750}
+h2::before{content:"";width:6px;height:20px;border-radius:4px;background:linear-gradient(180deg,var(--g2),var(--v2));flex:none}
+.card{position:relative;border:0;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f5c95a99,#ffffff10 40%,#16c2a366) border-box;border:1.5px solid transparent}
+/* KPI-Kacheln */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.kpi{position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 16px;color:#fff;min-height:104px;box-shadow:0 14px 30px -16px var(--c1);background:linear-gradient(140deg,var(--c1),var(--c2));transition:transform .25s}
+.kpi:active{transform:scale(.97)}
+.kpi::after{content:"";position:absolute;width:120px;height:120px;right:-40px;top:-40px;border-radius:50%;background:#ffffff22}
+.kpi .k{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:6px}
+.kpi .k svg{background:#ffffff2e;border-radius:9px;padding:4px;width:26px;height:26px}
+.kpi b{display:block;font-size:1.3rem;margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi small{opacity:.85;font-size:.78rem}
+/* Listen */
+.row.tap{padding-left:8px;padding-right:8px}
+.row.tap:hover{background:linear-gradient(90deg,#f5c95a1f,transparent)}
+.th::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,#ffd77a66,transparent 70%);opacity:.8}
+.logo{border-radius:16px;box-shadow:0 8px 16px -8px #0008}
+/* Buttons */
+.btn.pri{position:relative;overflow:hidden;background:linear-gradient(120deg,#ffd36b,#f0a63a 50%,#ff7e5f);color:#2a1606}
+.btn.pri::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.btn.em{background:linear-gradient(120deg,#16c2a3,#0f6b5c)}
+.seg button[aria-pressed=true]{background:linear-gradient(120deg,#ffd36b,#f0a63a);color:#2a1606}
+nav .ind{background:linear-gradient(120deg,#0f6b5c,#16c2a3 60%,#f0a63a);box-shadow:0 8px 20px -6px #16c2a3aa}
+.mini>div{background:linear-gradient(120deg,#0f4a40ee,#1a1840ee)}
+.donut circle.s{stroke-width:15;filter:drop-shadow(0 2px 4px #0003)}
+.chart .ln{stroke:url(#gLine);filter:drop-shadow(0 4px 8px #f0a63a77)}
+.pv{background:linear-gradient(120deg,#ffd36b26,#16c2a31f)}
+.delta{background:#ffffff26}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.hero::before,.big,.btn.pri::after{animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <radialGradient id="gFace" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff4c4"/><stop offset=".45" stop-color="#e8c564"/><stop offset="1" stop-color="#a77d26"/></radialGradient>
+  <linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77d"/><stop offset=".5" stop-color="#b48a2c"/><stop offset="1" stop-color="#7a5a15"/></linearGradient>
+  <linearGradient id="gBar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".4" stop-color="#e4c15f"/><stop offset="1" stop-color="#9c7322"/></linearGradient>
+  <linearGradient id="gLine" x1="0" x2="1"><stop offset="0" stop-color="#16c2a3"/><stop offset=".5" stop-color="#f5c95a"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient>
+  <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a24a" stop-opacity=".45"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></linearGradient>
+ </defs>
+</svg>
+<div class="mini" id="mini" aria-hidden="true"><div><span>Gesamt</span><b id="miniT">–</b></div></div>
 <main id="app"></main>
-<nav id="nav"></nav>
+<nav id="nav" aria-label="Bereiche"></nav>
 <dialog id="dlg"></dialog>
 <script>
+'use strict';
 const KEY='schatulle1',OZ=31.1034768,$=s=>document.querySelector(s);
 const PH='Wiener Philharmoniker',TR='Türkische Münzen',BI='22-Ayar-Bilezik';
+// Echtes Foto (Wikimedia Commons, CoinInvest GmbH, CC BY-SA 4.0)
+const PHIMG='https://commons.wikimedia.org/wiki/Special:FilePath/1_oz_Vienna_Philharmonic_2017_averse.png?width=300';
+const PHIMG2='https://commons.wikimedia.org/wiki/Special:FilePath/1_oz_Vienna_Philharmonic_2017_reverse.png?width=300';
 // [Kategorie, Name, Gramm je Stück, Karat]
 const PRE=[[PH,'1 Unze',31.103,24],[PH,'1/2 Unze',15.552,24],[PH,'1/4 Unze',7.776,24],[PH,'1/10 Unze',3.11,24],[PH,'1/25 Unze',1.244,24],
-[TR,'Gram altın',1,24],[TR,'Çeyrek altın',1.754,22],[TR,'Yarım altın',3.508,22],[TR,'Tam altın',7.016,22],[TR,'Beşi bir yerde',35.08,22],[BI,'Bilezik',20,22]];
+ [TR,'Gram altın',1,24],[TR,'Çeyrek altın',1.754,22],[TR,'Yarım altın',3.508,22],[TR,'Tam altın',7.016,22],[TR,'Beşi bir yerde',35.08,22],[BI,'Bilezik',20,22]];
 const FINE={24:.999,22:.916,18:.75,14:.585};
-let S={cats:[PH,TR,BI],items:[],hist:{},price:0,at:'',manual:0},tab=0,range=0;
+const STYPES=['Aktie','ETF','Fonds','Anleihe'],PLUR={Aktie:'Aktien',ETF:'ETFs',Fonds:'Fonds',Anleihe:'Anleihen'};
+const PAL=['#c9a24a','#2f8f7c','#b5654a','#5b74b8','#8f6aa8','#7d8a3c','#d08a2f','#3d6f9e'];
+let S={cats:[PH,TR,BI],items:[],sec:[],hist:{},price:0,at:'',manual:0},tab=0,range=30,mode=0,shown=0;
 try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const eur=n=>n.toLocaleString('de-AT',{style:'currency',currency:'EUR'});
-const gr=n=>n.toLocaleString('de-AT',{maximumFractionDigits:2})+' g';
-const num=v=>parseFloat(String(v).replace(',','.'))||0;
-const price=()=>S.manual||S.price; // EUR je Gramm Feingold
-const weight=i=>i.g*i.qty;
-const value=i=>weight(i)*FINE[i.k]*price()*(1+(i.pre||0)/100);
+if(!Array.isArray(S.sec))S.sec=[];
+
+/* ---------- Helfer ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(+n||0).toLocaleString('de-AT',{style:'currency',currency:'EUR'});
+const eur0=n=>(+n||0).toLocaleString('de-AT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const nf=(n,d=3)=>(+n||0).toLocaleString('de-AT',{maximumFractionDigits:d});
+const gr=n=>nf(n,2)+' g';
+const pct=n=>(n>0?'+':'')+(n*100).toLocaleString('de-AT',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const num=v=>{let s=String(v??'').trim().replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:0};
+const inp=n=>n===''||n==null?'':String(n).replace('.',',');
+const today=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const day=d=>d?d.split('-').reverse().join('.'):'';
 const sum=(a,f)=>a.reduce((s,i)=>s+f(i),0);
-const day=d=>d.split('-').reverse().join('.');
-function save(){
- if(price()){const n=new Date(),d=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  S.hist[d]={t:sum(S.items,value),a:sum(S.items.filter(i=>i.k==24),weight),b:sum(S.items.filter(i=>i.k==22),weight)}}
- try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Speichern fehlgeschlagen. Bitte den privaten Modus beenden.')}
+const price=()=>S.manual||S.price;
+const weight=i=>i.g*i.qty;
+const value=i=>weight(i)*(FINE[i.k]||1)*price()*(1+(i.pre||0)/100);
+const goldT=()=>sum(S.items,value);
+const secV=s=>s.qty*(s.px||0);
+const secT=()=>sum(S.sec,secV);
+const total=()=>goldT()+secT();
+const isGram=i=>/gram/i.test(i.name)&&+i.g===1;
+
+function isinOK(s){if(!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(s))return false;const d=s.split('').map(c=>parseInt(c,36)).join('');let t=0,alt=false;
+ for(let i=d.length-1;i>=0;i--){let n=+d[i];if(alt){n*=2;if(n>9)n-=9}t+=n;alt=!alt}return t%10==0}
+
+/* ---------- Grafiken (SVG) ---------- */
+const WREATH=(()=>{let s='';for(let a=115;a<=425;a+=17){if(a>245&&a<295)continue;const r=a*Math.PI/180,x=50+29*Math.cos(r),y=50+29*Math.sin(r);
+ s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.2" ry="2.3" transform="rotate(${(a+(a<270?-60:60)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return s})();
+const coinSVG=()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="url(#gEdge)"/>
+ <circle cx="50" cy="50" r="46.5" fill="none" stroke="#7a5a15" stroke-width="3" stroke-dasharray="1 1.3" opacity=".55"/>
+ <circle cx="50" cy="50" r="42" fill="url(#gFace)"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8a6519" stroke-width=".8" opacity=".6"/>
+ <g fill="#9b7420" opacity=".75">${WREATH}</g>
+ <path d="M50 37l3.2 6.6 7.2.9-5.3 5 1.4 7.1L50 53.1l-6.5 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#a67c22" opacity=".8"/>
+ <rect x="38" y="60" width="24" height="2.4" rx="1.2" fill="#9b7420" opacity=".6"/>
+ <ellipse cx="36" cy="28" rx="16" ry="8" fill="#fff" opacity=".28" transform="rotate(-30 36 28)"/></svg>`;
+const barSVG=()=>`<svg class="bar" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 30h64l10 46H8z" fill="url(#gBar)"/>
+ <path d="M26 36h48l6 34H20z" fill="none" stroke="#8a6519" stroke-width="1.4" opacity=".5"/><path d="M18 30h64l-6 6H24z" fill="#fff6d0" opacity=".6"/>
+ <path d="M8 76h84l-4 6H12z" fill="#7a5a15"/><path d="M30 44l10 0-4 18-10 0z" fill="#fff" opacity=".25"/></svg>`;
+const ringSVG=()=>`<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="56" rx="40" ry="26" fill="none" stroke="#7a5a15" stroke-width="12"/>
+ <ellipse cx="50" cy="52" rx="40" ry="26" fill="none" stroke="url(#gBar)" stroke-width="12"/>
+ <ellipse cx="50" cy="52" rx="40" ry="26" fill="none" stroke="#8a6519" stroke-width="1.2" stroke-dasharray="2 3" opacity=".7"/>
+ <path d="M18 40q32-22 64 0" fill="none" stroke="#fff8d8" stroke-width="3" opacity=".6"/></svg>`;
+const kind=i=>i.c==BI||/bilezik|armreif/i.test(i.name)?'ring':isGram(i)?'bar':(i.c==PH||/philharmon/i.test(i.name))?'ph':'coin';
+function art(i){
+ if(i.img)return `<img src="${i.img}" alt="">`;
+ const k=kind(i);
+ return k=='ph'?`<img class="ph" src="${PHIMG}" alt="" loading="lazy">`:k=='bar'?barSVG():k=='ring'?ringSVG():coinSVG();
 }
+function thumb(i,badge){
+ const k=kind(i),s=k=='ph'||k=='coin'?Math.min(1,.62+Math.sqrt(i.g)*.07):1;
+ return `<span class="th"><span style="width:${s*100}%;height:${s*100}%;display:grid">${art(i)}</span>${badge?`<span class="badge">${badge}</span>`:''}</span>`;
+}
+// Falls das Foto offline nicht lädt: gezeichnete Münze anzeigen
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName=='IMG'&&t.classList.contains('ph')){const s=document.createElement('span');s.style.cssText='display:contents';s.innerHTML=coinSVG();t.replaceWith(s)}},true);
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const logo=s=>{const n=(s.name||s.isin).replace(/[^A-Za-zÄÖÜäöü0-9 ]/g,'').split(' ').filter(Boolean);const t=(n[0]?.[0]||'')+(n[1]?.[0]||n[0]?.[1]||'');
+ const h=hue(s.isin);return `<span class="logo" style="background:linear-gradient(135deg,hsl(${h} 45% 38%),hsl(${(h+40)%360} 50% 26%))">${esc(t.toUpperCase())}</span>`};
+const icon={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gold:'<circle cx="9" cy="9" r="6"/><path d="M15.5 9.2a6 6 0 1 1-6.3 6.3"/>',
+ dep:'<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'};
+const ic=(n,w=18)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[n]}</svg>`;
+
+/* ---------- Speichern ---------- */
+function save(){
+ if(price()||!S.items.length)S.hist[today()]={t:goldT(),s:secT(),a:sum(S.items.filter(i=>i.k==24),weight),b:sum(S.items.filter(i=>i.k==22),weight)};
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Speichern fehlgeschlagen – evtl. ist der Speicher voll (Fotos) oder der private Modus aktiv.')}
+}
+const hv=x=>mode==1?(x.t||0):mode==2?(x.s||0):(x.t||0)+(x.s||0);
+function histArr(){let h=Object.entries(S.hist).sort();if(range){const c=new Date(Date.now()-range*864e5).toISOString().slice(0,10);h=h.filter(x=>x[0]>=c)}return h}
+
+/* ---------- Übersicht ---------- */
+function slices(){
+ const out=S.cats.map((c,x)=>({n:c,v:sum(S.items.filter(i=>i.c==c),value),col:['#f0b43a','#ff7e5f','#d98a1c','#ffd36b','#c9603a','#f7a6b8'][x%6]}));
+ STYPES.forEach((t,x)=>out.push({n:PLUR[t],v:sum(S.sec.filter(s=>s.type==t),secV),col:['#16c2a3','#2fa8ff','#7c5cff','#ff5e7e'][x]}));
+ return out.filter(o=>o.v>0);
+}
+function donut(){
+ const sl=slices(),T=sum(sl,o=>o.v);
+ if(!T)return `<div class="empty">Sobald du Positionen einträgst, siehst du hier die Aufteilung.</div>`;
+ let off=0;const segs=sl.map((o,x)=>{const p=o.v/T*100,g=sl.length>1?.8:0;const c=`<circle class="s" cx="50" cy="50" r="40" pathLength="100" stroke="${o.col}" stroke-dasharray="${Math.max(p-g,.01)} ${100-Math.max(p-g,.01)}" stroke-dashoffset="${-off}" style="animation-delay:${x*90}ms"/>`;off+=p;return c}).join('');
+ return `<div class="donut"><svg viewBox="0 0 100 100" role="img" aria-label="Aufteilung des Vermögens"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="13"/>${segs}</g>
+ <text x="50" y="47" text-anchor="middle" font-size="7" fill="var(--mut)">Positionen</text><text x="50" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${S.items.length+S.sec.length}</text></svg>
+ <div class="leg">${sl.map(o=>`<div class="row"><i style="background:${o.col}"></i><span class="t"><div>${esc(o.n)}</div></span><span class="v">${eur(o.v)}<small>${nf(o.v/T*100,1)} %</small></span></div>`).join('')}</div></div>`;
+}
+let CH=null;
 function chart(){
- let h=Object.entries(S.hist).sort();if(range)h=h.slice(-range);
- if(h.length<2)return '<p class="mut" style="padding:20px 0">Der Verlauf erscheint ab dem zweiten Tag, an dem du die App öffnest.</p>';
- const v=h.map(x=>x[1].t),lo=Math.min(...v),d=Math.max(...v)-lo||1,t0=Date.parse(h[0][0]),span=Date.parse(h.at(-1)[0])-t0;
- const p=h.map(x=>`${(Date.parse(x[0])-t0)/span*300},${110-(x[1].t-lo)/d*100}`).join(' ');
- return `<svg viewBox="-4 0 308 120"><polyline class="line" pathLength="1" points="${p}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/></svg>
- <div class="row"><span class="mut">${day(h[0][0])}</span><span></span><span class="mut">${day(h.at(-1)[0])}</span></div>`;
+ const h=histArr();CH=null;
+ if(h.length<2)return `<div class="empty">Der Verlauf erscheint ab dem zweiten Tag, an dem du die App öffnest.</div>`;
+ const v=h.map(x=>hv(x[1])),lo=Math.min(...v),hi=Math.max(...v),d=hi-lo||1,t0=Date.parse(h[0][0]),span=Date.parse(h.at(-1)[0])-t0||1;
+ const P=h.map((x,i)=>[(Date.parse(x[0])-t0)/span*320,12+(1-(v[i]-lo)/d)*110]);
+ const line=P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+ CH={P,v,d:h.map(x=>x[0])};
+ const ch=v.at(-1)-v[0],cl=ch>=0?'var(--up)':'var(--down)';
+ return `<div class="tip" id="tip"><span>${day(h[0][0])} – ${day(h.at(-1)[0])}</span><b style="color:${cl}">${ch>=0?'+':''}${eur(ch)}</b></div>
+ <div class="chart" id="chart"><svg viewBox="0 0 320 140">
+ <line x1="0" x2="320" y1="12" y2="12" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="0" x2="320" y1="122" y2="122" stroke="var(--line)"/>
+ <path class="ar" d="${line}L320,140L0,140Z" fill="url(#gArea)"/>
+ <path class="ln" pathLength="1" d="${line}" fill="none" stroke="url(#gLine)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+ <line id="cl" y1="0" y2="140" stroke="var(--mut)" stroke-dasharray="2 3" opacity="0"/><circle id="cd" r="5" fill="var(--gold)" stroke="var(--solid)" stroke-width="2" opacity="0"/></svg></div>
+ <div class="tip"><span>Tief ${eur(lo)}</span><span>Hoch ${eur(hi)}</span></div>`;
+}
+function delta(){
+ const h=Object.entries(S.hist).filter(x=>x[0]<today()).sort();if(!h.length)return '';
+ const [d,x]=h.at(-1),a=(x.t||0)+(x.s||0);if(!a||!price())return '';const r=total()/a-1;
+ return `<span class="delta ${r>=0?'up':'down'}">${r>=0?'▲':'▼'} ${pct(r)} <span style="opacity:.7;font-weight:500">seit ${day(d)}</span></span>`;
 }
 function overview(){
- const T=sum(S.items,value),col=['#b8902f','#2f7d70','#a3543f','#5b6fa8','#8a6a9b','#7d8a3c'];
- const cats=S.cats.map((c,x)=>{const a=S.items.filter(i=>i.c==c);return{c,v:sum(a,value),a:sum(a.filter(i=>i.k==24),weight),b:sum(a.filter(i=>i.k==22),weight),col:col[x%6]}});
- return `<header>Gesamtvermögen<div class="big" id="total">${price()?eur(T):'–'}</div>
- <div class="duo"><span>24 Karat<b>${gr(sum(S.items.filter(i=>i.k==24),weight))}</b></span><span>22 Karat<b>${gr(sum(S.items.filter(i=>i.k==22),weight))}</b></span></div></header>
- <h2>Verteilung</h2><div class="box"><div class="bar">${cats.map(c=>`<i style="width:${T?c.v/T*100:0}%;background:${c.col}"></i>`).join('')}</div>
- ${cats.map(c=>`<div class="row"><i class="coin" style="width:14px;height:14px;background:${c.col}"></i><span>${esc(c.c)}<small>24 K: ${gr(c.a)}, 22 K: ${gr(c.b)}</small></span><b>${eur(c.v)}</b></div>`).join('')}</div>
- <h2>Verlauf</h2><div class="act">${[[7,'7 Werte'],[30,'30 Werte'],[0,'Alle']].map(r=>`<button class="${range==r[0]?'pri':''}" onclick="range=${r[0]};draw()">${r[1]}</button>`).join('')}</div><div class="box">${chart()}</div>
- <h2>Tageswerte</h2><div class="box">${Object.entries(S.hist).sort().reverse().slice(0,30).map(([d,x])=>`<div class="row"><span class="mut">${day(d)}</span><span><small>24 K: ${gr(x.a)}, 22 K: ${gr(x.b)}</small></span><b>${eur(x.t)}</b></div>`).join('')||'<p class="mut" style="padding:14px 0">Noch keine Werte.</p>'}</div>`;
+ const G=goldT(),W=secT(),k24=sum(S.items.filter(i=>i.k==24),weight),k22=sum(S.items.filter(i=>i.k==22),weight);
+ const dl=delta();
+ return `<section class="hero" id="hero"><div class="deco" id="deco"><span class="d1"><img class="ph" src="${PHIMG}" alt="" style="width:100%;height:100%"></span><span class="d2">${coinSVG()}</span><span class="d3"><img class="ph" src="${PHIMG2}" alt="" style="width:100%;height:100%"></span></div>
+ <div class="lbl">Gesamtvermögen</div><div class="big" id="total">${price()||S.sec.length?eur(0):'–'}</div>
+ <div style="margin-bottom:14px;position:relative;z-index:2">${dl}</div>
+ <div class="chips"><span class="chip">Gold <b>${price()?eur(G):'–'}</b></span><span class="chip">Depot <b>${eur(W)}</b></span><span class="chip">24 K <b>${gr(k24)}</b></span><span class="chip">22 K <b>${gr(k22)}</b></span></div></section>
+ <div class="kpis">
+  <div class="kpi rv" style="--c1:#f0a63a;--c2:#e2573f;--d:0"><div class="k">${ic('gold',16)}Gold</div><b>${price()?eur(G):'–'}</b><small>${S.items.length} Positionen</small></div>
+  <div class="kpi rv" style="--c1:#16c2a3;--c2:#0f6b5c;--d:1"><div class="k">${ic('dep',16)}Depot</div><b>${eur(W)}</b><small>${S.sec.length} Wertpapiere</small></div>
+  <div class="kpi rv" style="--c1:#7c5cff;--c2:#3b2a9e;--d:2"><div class="k">${ic('gold',16)}Feingold</div><b>${gr(sum(S.items,i=>weight(i)*(FINE[i.k]||1)))}</b><small>${gr(k24)} · ${gr(k22)} (24/22 K)</small></div>
+  <div class="kpi rv" style="--c1:#2fa8ff;--c2:#1b4fa0;--d:3"><div class="k">${ic('set',16)}Goldpreis</div><b>${price()?eur(price()):'–'}</b><small>je Gramm</small></div>
+ </div>
+ <h2 class="rv">Aufteilung</h2><div class="card rv">${donut()}</div>
+ <h2 class="rv"><span class="sp">Entwicklung</span></h2>
+ <div class="card pad rv"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between">
+  <div class="seg" role="group" aria-label="Datenreihe">${['Gesamt','Gold','Depot'].map((n,i)=>`<button type="button" aria-pressed="${mode==i}" onclick="mode=${i};soft()">${n}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Zeitraum">${[[7,'7 T'],[30,'30 T'],[365,'1 J'],[0,'Alle']].map(r=>`<button type="button" aria-pressed="${range==r[0]}" onclick="range=${r[0]};soft()">${r[1]}</button>`).join('')}</div></div>
+  ${chart()}</div>
+ <h2 class="rv">Tageswerte</h2><div class="card rv">${Object.entries(S.hist).sort().reverse().slice(0,30).map(([d,x],n)=>`<div class="row rv" style="--d:${Math.min(n,8)}"><span class="t"><div class="mut" style="font-weight:600">${day(d)}</div><small>Gold ${eur0(x.t||0)} · Depot ${eur0(x.s||0)}</small></span><span class="v">${eur((x.t||0)+(x.s||0))}</span></div>`).join('')||'<div class="empty">Noch keine Werte.</div>'}</div>`;
 }
-function stock(){
- return `<div class="act"><button class="pri" onclick="edit()">Position hinzufügen</button><button onclick="addCat()">Kategorie hinzufügen</button></div>`+
- S.cats.map((c,x)=>`<h2>${esc(c)}</h2><div class="box">${S.items.map((i,n)=>i.c!=c?'':`<div class="row" onclick="edit(${n})" tabindex="0" role="button" onkeydown="if(event.key=='Enter')edit(${n})"><span class="coinbox"><i class="coin ${c==BI?'ring':''}" style="${c==BI?'':`width:${Math.min(44,14+Math.sqrt(i.g)*5)}px;aspect-ratio:1`}"></i></span><span>${i.qty} × ${esc(i.name)}<small>${gr(weight(i))}, ${i.k} Karat</small></span><b>${eur(value(i))}</b></div>`).join('')||'<p class="mut" style="padding:14px 0">Noch nichts eingetragen.</p>'}</div><div class="act"><button onclick="delCat(${x})">Kategorie entfernen</button></div>`).join('');
+
+/* ---------- Gold ---------- */
+function gold(){
+ const fine=sum(S.items,i=>weight(i)*(FINE[i.k]||1));
+ return `<section class="hero" id="hero" style="min-height:0"><div class="deco" id="deco" style="opacity:.9"><span class="d1"><img class="ph" src="${PHIMG}" alt="" style="width:100%;height:100%"></span><span class="d3">${coinSVG()}</span></div>
+ <div class="lbl">Goldbestand</div><div class="big" id="total">${price()?eur(0):'–'}</div>
+ <div class="chips"><span class="chip">Feingold <b>${gr(fine)}</b></span><span class="chip">Preis <b>${price()?eur(price())+'/g':'–'}</b></span></div></section>
+ <div class="act rv"><button type="button" class="btn pri" onclick="edit()">${ic('plus')} Position</button><button type="button" class="btn" onclick="catDlg()">${ic('plus')} Kategorie</button></div>`+
+ S.cats.map((c,x)=>{const a=S.items.map((i,n)=>[i,n]).filter(([i])=>i.c==c);
+  return `<h2 class="rv"><span class="sp">${esc(c)}</span><span class="mut">${eur(sum(a,([i])=>value(i)))}</span><button type="button" class="btn icon ghost" aria-label="Kategorie ${esc(c)} entfernen" onclick="delCat(${x})">${ic('trash',16)}</button></h2>
+  <div class="card rv">${a.map(([i,n],z)=>`<div class="row tap rv" style="--d:${Math.min(z,8)}" role="button" tabindex="0" onclick="edit(${n})" onkeydown="if(event.key=='Enter')edit(${n})">${thumb(i,isGram(i)?'':nf(i.qty)+'×')}
+  <span class="t"><div>${esc(i.name)}</div><small>${isGram(i)?'Menge '+gr(i.qty):nf(i.qty)+' × '+gr(i.g)} · ${i.k} K${i.pre?` · ${i.pre>0?'+':''}${nf(i.pre,1)} %`:''}</small></span><span class="v">${price()?eur(value(i)):'–'}</span></div>`).join('')||'<div class="empty">Noch nichts eingetragen.</div>'}</div>`}).join('');
 }
+
+/* ---------- Depot ---------- */
+function depot(){
+ const W=secT(),withBuy=S.sec.filter(s=>s.buy>0),inv=sum(withBuy,s=>s.qty*s.buy),cur=sum(withBuy,secV),gv=cur-inv;
+ return `<section class="hero" id="hero" style="min-height:0;background:radial-gradient(120% 90% at 100% 0%,#3a5e8c 0%,transparent 55%),linear-gradient(145deg,#15324a,#0b1d2c)">
+ <div class="lbl">Depotwert</div><div class="big" id="total">${eur(0)}</div>
+ <div class="chips">${inv?`<span class="chip">Investiert <b>${eur(inv)}</b></span><span class="chip">G/V <b style="color:${gv>=0?'#7df0b7':'#ffaaa2'}">${gv>=0?'+':''}${eur(gv)} (${pct(gv/inv)})</b></span>`:''}<span class="chip">Positionen <b>${S.sec.length}</b></span></div></section>
+ <div class="act rv"><button type="button" class="btn pri" onclick="editSec()">${ic('plus')} Aktie / Fonds</button>${S.sec.length?`<button type="button" class="btn" onclick="quotes()">Kurse aktualisieren</button>`:''}</div>`+
+ (S.sec.length?STYPES.map(t=>{const a=S.sec.map((s,n)=>[s,n]).filter(([s])=>s.type==t);if(!a.length)return '';
+  return `<h2 class="rv"><span class="sp">${PLUR[t]}</span><span class="mut">${eur(sum(a,([s])=>secV(s)))}</span></h2><div class="card rv">${a.map(([s,n],z)=>{
+   const r=s.buy>0&&s.px?s.px/s.buy-1:null;
+   return `<div class="row tap rv" style="--d:${Math.min(z,8)}" role="button" tabindex="0" onclick="editSec(${n})" onkeydown="if(event.key=='Enter')editSec(${n})">${logo(s)}
+   <span class="t"><div>${esc(s.name||s.isin)}</div><small>${esc(s.isin)} · ${nf(s.qty,4)} × ${s.px?eur(s.px):'kein Kurs'}${s.pxAt?' · '+day(s.pxAt):''}</small></span>
+   <span class="v">${eur(secV(s))}${r==null?'':`<small class="${r>=0?'pos':'neg'}">${pct(r)}</small>`}</span></div>`}).join('')}</div>`}).join('')
+ :`<div class="card rv"><div class="empty">Trage Aktien, ETFs oder Fonds mit ISIN, Stückzahl und Kurs ein.</div></div>`);
+}
+
+/* ---------- Daten ---------- */
 function data(){
- return `<h2>Goldpreis</h2><p>${price()?eur(price())+' je Gramm Feingold':'Kein Preis geladen.'} <span class="mut">${S.manual?'(manuell)':S.at}</span></p>
- <label>Eigener Preis in € je Gramm (leer = automatisch)<input inputmode="decimal" value="${S.manual||''}" onchange="S.manual=num(this.value);save();draw()"></label><button onclick="load()">Preis aktualisieren</button>
- <h2>Sicherung</h2><p class="mut">Deine Daten liegen nur in diesem Browser. Sichere sie regelmäßig.</p>
- <div class="act"><button onclick="backup()">Daten exportieren</button></div><label>Sicherung einspielen<input type="file" accept=".json" onchange="restore(this.files[0])"></label>`;
+ return `<h2>Goldpreis</h2><div class="card pad rv"><div style="font-size:1.4rem;font-weight:700" class="num">${price()?eur(price())+' <span class="mut">je g Feingold</span>':'Kein Preis geladen'}</div>
+ <div class="mut">${S.manual?'manuell eingegeben':esc(S.at)}</div>
+ <label class="f">Eigener Preis in € je Gramm (leer = automatisch)<input inputmode="decimal" value="${inp(S.manual||'')}" onchange="S.manual=num(this.value);save();draw()"></label>
+ <button type="button" class="btn em" onclick="load(true)">Preis aktualisieren</button></div>
+ <h2 class="rv">Sicherung</h2><div class="card pad rv"><p class="mut">Deine Daten (inkl. Depot und eigener Fotos) liegen nur in diesem Browser. Sichere sie regelmäßig.</p>
+ <div class="act"><button type="button" class="btn" onclick="backup()">Daten exportieren</button></div>
+ <label class="f">Sicherung einspielen<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label></div>
+ <h2 class="rv">Bildnachweis</h2><div class="card pad rv credit">Fotos Wiener Philharmoniker: CoinInvest GmbH, „1 oz Vienna Philharmonic 2017 averse/reverse“, Wikimedia Commons, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Übrige Münzen, Barren und Bilezik sind gezeichnete Symbole – du kannst jeder Position ein eigenes Foto geben.</div>`;
 }
+
+/* ---------- Rendering, Scroll-Effekte ---------- */
+const VIEWS=[overview,gold,depot,data];
+let io;
 function draw(anim){
- const a=$('#app');a.innerHTML=[overview,stock,data][tab]();a.className='';if(anim){void a.offsetWidth;a.className='in'}
- $('#nav').innerHTML=['Übersicht','Bestand','Daten'].map((n,i)=>`<button aria-current="${tab==i}" onclick="tab=${i};draw(true);scrollTo(0,0)">${n}</button>`).join('');
+ const a=$('#app');a.innerHTML=VIEWS[tab]();
+ if(!anim)a.querySelectorAll('.rv').forEach(e=>e.classList.add('on'));
+ if(anim){a.classList.remove('swap');void a.offsetWidth;a.classList.add('swap')}
+ after(anim);
 }
+function soft(){const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})}
+function after(anim){
+ // Einblenden beim Scrollen
+ io?.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.05});
+ document.querySelectorAll('.rv:not(.on)').forEach(el=>io.observe(el));
+ // Gesamtwert hochzählen
+ const el=$('#total'),T=[total(),goldT(),secT(),0][tab];
+ if(el&&el.textContent!='–')count(el,anim?0:T,T);
+ $('#miniT').textContent=eur(total());
+ // Diagramm-Interaktion
+ const c=$('#chart');if(c&&CH){const sv=c.querySelector('svg'),cd=$('#cd'),cl=$('#cl'),tip=$('#tip');
+  const mv=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*320;let b=0;CH.P.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(CH.P[b][0]-x))b=i});
+   const p=CH.P[b];cd.setAttribute('cx',p[0]);cd.setAttribute('cy',p[1]);cl.setAttribute('x1',p[0]);cl.setAttribute('x2',p[0]);cd.style.opacity=cl.style.opacity=1;
+   tip.innerHTML=`<span>${day(CH.d[b])}</span><b>${eur(CH.v[b])}</b>`};
+  sv.addEventListener('pointermove',mv);sv.addEventListener('pointerdown',mv)}
+ onScroll();
+}
+function count(el,from,to){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||from==to){el.textContent=eur(to);return}
+ const t0=performance.now(),D=1100;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);el.textContent=eur(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+let ticking=false,first=true;
+function onScroll(){
+ if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+  const y=scrollY,h=$('#hero'),d=$('#deco');
+  if(h){const H=h.offsetHeight,k=Math.min(1,y/H);
+   h.style.transform=`translateY(${y*.25}px) scale(${1-k*.06})`;h.style.opacity=1-k*.85;
+   if(d)d.style.transform=`translateY(${-y*.35}px) rotate(${y*.06}deg)`;
+   $('#mini').classList.toggle('show',y>H*.7)}else $('#mini').classList.toggle('show',y>160);
+ })}
+addEventListener('scroll',onScroll,{passive:true});
+
+function nav(){
+ const n=$('#nav');
+ n.innerHTML='<span class="ind"></span>'+[['Übersicht','home'],['Gold','gold'],['Depot','dep'],['Daten','set']].map((x,i)=>`<button type="button" data-i="${i}">${ic(x[1],22)}<span>${x[0]}</span></button>`).join('');
+ n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(+b.dataset.i)});
+}
+function go(i){
+ tab=i;const n=$('#nav');n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i==i));
+ n.querySelector('.ind').style.transform=`translateX(${i*100}%)`;
+ const run=()=>{scrollTo({top:0,behavior:'instant'});draw(true)};
+ if(first||!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){first=false;return run()}
+ const vt=document.startViewTransition(run);[vt.ready,vt.finished,vt.updateCallbackDone].forEach(p=>p.catch(()=>{}));
+}
+
+/* ---------- Bottom-Sheets ---------- */
+const dlg=$('#dlg');
+function sheet(html,onsubmit){dlg.innerHTML=html;const f=dlg.querySelector('form');f.onsubmit=e=>onsubmit(e,f.elements,e.submitter?.value);dlg.returnValue='';dlg.showModal();return f}
+dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close()});
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=180,c=document.createElement('canvas'),m=Math.min(im.width,im.height);
+ c.width=c.height=s;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
 function edit(n){
- const it=S.items[n],o=it||{c:S.cats[0],name:'',g:'',k:24,qty:1,pre:0},d=$('#dlg');
- if(!S.cats.length)return alert('Lege zuerst eine Kategorie an.');
- d.innerHTML=`<form method="dialog"><h2 style="margin:0">${it?'Position bearbeiten':'Neue Position'}</h2>
- <label>Kategorie<select name="c">${S.cats.map(c=>`<option ${c==o.c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
- <label>Sorte<select id="tp"></select></label>
- <label>Bezeichnung<input name="nm" required value="${esc(o.name)}"></label>
- <label>Gramm je Stück<input name="g" inputmode="decimal" required value="${o.g}"></label>
- <label>Karat<select name="k">${[24,22,18,14].map(k=>`<option ${k==o.k?'selected':''}>${k}</option>`).join('')}</select></label>
- <label>Stückzahl<input name="q" type="number" min="1" step="1" required value="${o.qty}"></label>
- <label>Auf- oder Abschlag zum Goldwert in %<input name="p" inputmode="decimal" value="${o.pre||0}"></label>
- <div class="act"><button class="pri" value="ok">Speichern</button><button value="x" formnovalidate>Abbrechen</button>${it?'<button value="del" formnovalidate>Löschen</button>':''}</div></form>`;
- const f=d.querySelector('form'),E=f.elements;
- const T=$('#tp'),apply=()=>{const p=PRE[T.value];E.g.readOnly=!!p&&p[0]==PH;if(!p)return;E.nm.value=p[1];E.g.value=p[2];E.k.value=p[3]},
- list=()=>{const own=PRE.some(p=>p[0]==E.c.value);T.innerHTML=PRE.map((p,i)=>own&&p[0]!=E.c.value?'':`<option value="${i}">${p[1]}</option>`).join('')+'<option value="">Eigene Eingabe</option>'};
- list();
- if(it){const i=PRE.findIndex(p=>p[0]==o.c&&p[1]==o.name&&p[2]==o.g);T.value=i<0?'':i;E.g.readOnly=i>=0&&PRE[i][0]==PH}else apply();
- T.onchange=apply;
- E.c.onchange=()=>{list();apply()};
- f.onsubmit=e=>{const a=e.submitter.value;
-  if(a=='ok'){const g=num(E.g.value);if(g<=0){e.preventDefault();return alert('Bitte ein Gewicht über 0 eingeben.')}
-   const x={c:E.c.value,name:E.nm.value,g,k:+E.k.value,qty:+E.q.value,pre:num(E.p.value)};it?S.items[n]=x:S.items.push(x)}
+ if(!S.cats.length)return catDlg();
+ const it=S.items[n],o={c:S.cats[0],name:'',g:'',k:24,qty:1,pre:0,...(it||{})};let img=o.img||'';
+ const f=sheet(`<form method="dialog"><h3>${it?'Position bearbeiten':'Neue Goldposition'}</h3>
+ <div class="pv" id="pv"></div>
+ <div class="act" style="margin:8px 0"><label class="btn sm" style="flex:1">${ic('cam',16)} Eigenes Foto<input type="file" accept="image/*" id="ph" hidden></label><button type="button" class="btn sm" id="noimg" style="flex:1">Foto entfernen</button></div>
+ <div class="grid2"><label class="f">Kategorie<select name="c">${S.cats.map(c=>`<option ${c==o.c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label class="f">Sorte<select id="tp"></select></label></div>
+ <label class="f">Bezeichnung<input name="nm" required value="${esc(o.name)}"></label>
+ <div class="grid2"><label class="f">Gramm je Stück<input name="g" inputmode="decimal" required value="${inp(o.g)}"></label>
+ <label class="f">Karat<select name="k">${[24,22,18,14].map(k=>`<option ${k==o.k?'selected':''}>${k}</option>`).join('')}</select></label></div>
+ <div class="grid2"><label class="f"><span id="ql">Stückzahl</span><input name="q" inputmode="decimal" required value="${inp(o.qty)}"></label>
+ <label class="f">Auf-/Abschlag in %<input name="p" inputmode="decimal" value="${inp(o.pre||0)}"></label></div>
+ <div class="hint" id="qh"></div><div class="err" id="er"></div>
+ <div class="act"><button class="btn pri" value="ok">Speichern</button><button class="btn" value="x" formnovalidate>Abbrechen</button>${it?`<button class="btn ghost" value="del" formnovalidate>${ic('trash',16)} Löschen</button>`:''}</div></form>`,
+ (e,E,a)=>{
+  if(a=='ok'){const g=num(E.g.value),q=num(E.q.value);
+   if(g<=0||q<=0){e.preventDefault();$('#er').textContent='Gewicht und Menge müssen größer als 0 sein.';return}
+   const x={c:E.c.value,name:E.nm.value.trim(),g,k:+E.k.value,qty:q,pre:num(E.p.value)};if(img)x.img=img;it?S.items[n]=x:S.items.push(x)}
+  if(a=='del'&&!confirm('Diese Position löschen?')){e.preventDefault();return}
   if(a=='del')S.items.splice(n,1);
-  if(a!='x'){save();draw()}};
- d.returnValue='';d.showModal();
+  if(a=='ok'||a=='del'){save();soft()}});
+ const E=f.elements,T=$('#tp');
+ const pv=()=>{const cur={c:E.c.value,name:E.nm.value,g:num(E.g.value),k:+E.k.value,qty:num(E.q.value)||0,img};
+  const gram=isGram(cur);$('#ql').textContent=gram?'Menge in Gramm':'Stückzahl';
+  $('#qh').textContent=gram?'Gram altın: Menge in Gramm eingeben, Kommawerte erlaubt (z. B. 2,5 oder 0,5).':'Kommawerte sind erlaubt.';
+  $('#pv').innerHTML=thumb(cur)+`<span class="t" style="flex:1"><div style="font-weight:650">${esc(cur.name||'Neue Position')}</div><small class="mut">${gr(weight(cur))} · ${cur.k} K</small></span><b class="num">${price()?eur(value(cur)):'–'}</b>`};
+ const apply=()=>{const p=PRE[T.value];E.g.readOnly=!!p&&(p[0]==PH||p[1]=='Gram altın');if(p){E.nm.value=p[1];E.g.value=inp(p[2]);E.k.value=p[3]}pv()};
+ const list=()=>{const own=PRE.some(p=>p[0]==E.c.value);T.innerHTML=PRE.map((p,i)=>own&&p[0]!=E.c.value?'':`<option value="${i}">${p[1]}</option>`).join('')+'<option value="">Eigene Eingabe</option>'};
+ list();
+ if(it){const i=PRE.findIndex(p=>p[0]==o.c&&p[1]==o.name&&p[2]==o.g);T.value=i<0?'':i;E.g.readOnly=i>=0&&(PRE[i][0]==PH||PRE[i][1]=='Gram altın');pv()}else apply();
+ T.onchange=apply;E.c.onchange=()=>{list();apply()};f.addEventListener('input',()=>{$('#er').textContent='';pv()});
+ $('#ph').onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;try{img=await shrink(fl);pv()}catch(_){$('#er').textContent='Foto konnte nicht gelesen werden.'}};
+ $('#noimg').onclick=()=>{img='';pv()};
 }
-function addCat(){const c=(prompt('Name der neuen Kategorie')||'').trim();if(c&&!S.cats.includes(c)){S.cats.push(c);save();draw(true)}}
-function delCat(x){const c=S.cats[x];if(!confirm(`„${c}“ samt allen Positionen entfernen?`))return;S.cats.splice(x,1);S.items=S.items.filter(i=>i.c!=c);save();draw(true)}
-function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='schatulle-sicherung.json';a.click()}
-async function restore(f){try{const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.cats))throw 0;
- x.items.forEach(i=>{i.g=+i.g;i.qty=+i.qty;i.k=+i.k;i.pre=+i.pre||0});S={...S,...x};save();tab=0;draw(true)}catch(e){alert('Diese Datei ist keine gültige Sicherung.')}}
-async function load(){
+
+function editSec(n){
+ const it=S.sec[n],o={type:'ETF',isin:'',name:'',qty:'',buy:'',px:'',pxAt:'',...(it||{})};
+ const f=sheet(`<form method="dialog"><h3>${it?'Wertpapier bearbeiten':'Aktie / Fonds hinzufügen'}</h3>
+ <div class="grid2"><label class="f">Art<select name="ty">${STYPES.map(t=>`<option ${t==o.type?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label class="f">ISIN<input name="is" required maxlength="14" autocapitalize="characters" spellcheck="false" placeholder="z. B. IE00B4L5Y983" value="${esc(o.isin)}"></label></div>
+ <div class="hint" id="ih"></div>
+ <label class="f">Name<input name="nm" placeholder="z. B. iShares Core MSCI World" value="${esc(o.name)}"></label>
+ <div class="grid2"><label class="f">Stückzahl / Anteile<input name="q" inputmode="decimal" required value="${inp(o.qty)}"></label>
+ <label class="f">Ø Kaufkurs in € (optional)<input name="b" inputmode="decimal" value="${inp(o.buy)}"></label></div>
+ <div class="grid2"><label class="f">Aktueller Kurs in €<input name="px" inputmode="decimal" value="${inp(o.px)}"></label>
+ <label class="f">Kursdatum<input name="pd" type="date" value="${o.pxAt||today()}"></label></div>
+ <button type="button" class="btn sm" id="look">${ic('ext',15)} Kurs zur ISIN nachschlagen</button>
+ <div class="pv" id="pv" style="margin-top:14px"></div><div class="err" id="er"></div>
+ <div class="act"><button class="btn pri" value="ok">Speichern</button><button class="btn" value="x" formnovalidate>Abbrechen</button>${it?`<button class="btn ghost" value="del" formnovalidate>${ic('trash',16)} Löschen</button>`:''}</div></form>`,
+ (e,E,a)=>{
+  if(a=='ok'){const isin=E.is.value.replace(/\s/g,'').toUpperCase(),q=num(E.q.value);
+   if(!isinOK(isin)){e.preventDefault();$('#er').textContent='Die ISIN ist ungültig (12 Zeichen, Prüfziffer stimmt nicht).';return}
+   if(q<=0){e.preventDefault();$('#er').textContent='Bitte eine Stückzahl größer als 0 eingeben.';return}
+   const x={type:E.ty.value,isin,name:E.nm.value.trim(),qty:q,buy:num(E.b.value),px:num(E.px.value),pxAt:E.pd.value||today()};it?S.sec[n]=x:S.sec.push(x)}
+  if(a=='del'&&!confirm('Dieses Wertpapier löschen?')){e.preventDefault();return}
+  if(a=='del')S.sec.splice(n,1);
+  if(a=='ok'||a=='del'){save();soft()}});
+ const E=f.elements;
+ const pv=()=>{const isin=E.is.value.replace(/\s/g,'').toUpperCase(),ok=isinOK(isin),q=num(E.q.value),px=num(E.px.value),b=num(E.b.value);
+  $('#ih').innerHTML=!isin?'':ok?`<span class="pos">✓ ISIN gültig · Land: ${isin.slice(0,2)}</span>`:isin.length<12?'Noch '+(12-isin.length)+' Zeichen':'<span class="neg">✗ Prüfziffer stimmt nicht</span>';
+  const s={isin:isin||'??',name:E.nm.value};const r=b>0&&px?px/b-1:null;
+  $('#pv').innerHTML=logo(s)+`<span class="t" style="flex:1"><div style="font-weight:650">${esc(E.nm.value||isin||'Neues Wertpapier')}</div><small class="mut">${nf(q,4)} × ${eur(px)}</small></span><b class="num">${eur(q*px)}${r==null?'':`<br><small class="${r>=0?'pos':'neg'}">${pct(r)}</small>`}</b>`};
+ f.addEventListener('input',()=>{$('#er').textContent='';pv()});pv();
+ E.px.addEventListener('input',()=>{E.pd.value=today()});
+ $('#look').onclick=()=>{const isin=E.is.value.replace(/\s/g,'').toUpperCase();if(!isin){$('#er').textContent='Bitte zuerst die ISIN eingeben.';return}
+  window.open('https://www.google.com/search?q='+encodeURIComponent(isin+' Kurs EUR'),'_blank','noopener')};
+}
+
+function quotes(){
+ sheet(`<form method="dialog"><h3>Kurse aktualisieren</h3><p class="mut">Aktuellen Kurs je Stück in € eintragen. Leere Felder bleiben unverändert.</p>
+ ${S.sec.map((s,n)=>`<div class="row">${logo(s)}<span class="t"><div>${esc(s.name||s.isin)}</div><small>${esc(s.isin)} · bisher ${s.px?eur(s.px):'–'}</small></span>
+ <input name="k${n}" inputmode="decimal" aria-label="Kurs ${esc(s.name||s.isin)}" style="width:110px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--solid);color:var(--ink);text-align:right"></div>`).join('')}
+ <div class="act"><button class="btn pri" value="ok">Übernehmen</button><button class="btn" value="x" formnovalidate>Abbrechen</button></div></form>`,
+ (e,E,a)=>{if(a!='ok')return;S.sec.forEach((s,n)=>{const v=num(E['k'+n].value);if(v>0){s.px=v;s.pxAt=today()}});save();soft()});
+}
+function catDlg(){
+ sheet(`<form method="dialog"><h3>Neue Kategorie</h3><label class="f">Name<input name="n" required placeholder="z. B. Goldbarren"></label><div class="err" id="er"></div>
+ <div class="act"><button class="btn pri" value="ok">Anlegen</button><button class="btn" value="x" formnovalidate>Abbrechen</button></div></form>`,
+ (e,E,a)=>{if(a!='ok')return;const c=E.n.value.trim();if(!c||S.cats.includes(c)){e.preventDefault();$('#er').textContent='Name fehlt oder existiert bereits.';return}S.cats.push(c);save();soft()});
+}
+function delCat(x){const c=S.cats[x];if(!confirm(`„${c}“ samt allen Positionen entfernen?`))return;S.cats.splice(x,1);S.items=S.items.filter(i=>i.c!=c);save();soft()}
+
+/* ---------- Sicherung & Goldpreis ---------- */
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='schatulle-sicherung-'+today()+'.json';a.click()}
+async function restore(f){if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.cats))throw 0;
+ x.items.forEach(i=>{i.g=+i.g;i.qty=+i.qty;i.k=+i.k;i.pre=+i.pre||0});x.sec=Array.isArray(x.sec)?x.sec.filter(s=>s&&s.isin).map(s=>({...s,qty:+s.qty||0,buy:+s.buy||0,px:+s.px||0})):[];
+ S={...S,...x};save();go(0)}catch(e){alert('Diese Datei ist keine gültige Sicherung.')}}
+async function load(manual){
  try{const[g,f]=await Promise.all(['https://api.gold-api.com/price/XAU','https://api.frankfurter.dev/v1/latest?from=USD&to=EUR'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));
-  const p=g.price*f.rates.EUR/OZ;if(!(p>0))throw 0;S.price=p;S.at='Stand '+new Date().toLocaleString('de-AT');save();draw()}
- catch(e){alert('Preis nicht abrufbar. Unter „Daten“ kannst du ihn selbst eingeben.')}
+  const p=g.price*f.rates.EUR/OZ;if(!(p>0))throw 0;S.price=p;S.at='Stand '+new Date().toLocaleString('de-AT');save();soft()}
+ catch(e){if(manual)alert('Preis nicht abrufbar. Unter „Daten“ kannst du ihn selbst eingeben.')}
 }
-draw();load();
+nav();go(0);load();
 </script>
 </body>
 </html>
